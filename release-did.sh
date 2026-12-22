@@ -49,7 +49,9 @@ xcrun stapler staple "$APP"
 echo "▶ DMG 作成・署名・公証"
 STAGE="$W/stage"; mkdir -p "$STAGE"
 cp -R "$APP" "$STAGE/"; ln -s /Applications "$STAGE/Applications"
-DMG="$HOME/Desktop/IThinkSo-$VER.dmg"; rm -f "$DMG"
+# 出力先は scripts/publish.sh の build_assets と揃えること
+OUT="$HOME/総合/IThinkSo_控え/配布版dmg"; mkdir -p "$OUT"
+DMG="$OUT/IThinkSo-$VER.dmg"; rm -f "$DMG"
 hdiutil create -volname "I think so" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
 codesign --force --sign "$SIGN_ID" --timestamp "$DMG"
 xcrun notarytool submit "$DMG" \

@@ -30,7 +30,8 @@ read_version() {
 # The commit count only ever grows, which is what CFBundleVersion needs.
 build_assets() {
   ./release-did.sh "$version" "$(git rev-list --count HEAD)" >&2
-  echo "$HOME/Desktop/IThinkSo-$version.dmg"
+  # Must match the output path (DMG=) in release-did.sh.
+  echo "$HOME/総合/IThinkSo_控え/配布版dmg/IThinkSo-$version.dmg"
 }
 
 # ---- Everything below is the same in every repository. ----
